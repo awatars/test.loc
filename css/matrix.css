@@ -1,0 +1,43 @@
+/* ============================================
+   Лаб. 2 — Матрица — matrix.css
+   ============================================ */
+
+h1 {
+	border-bottom: 2px solid #e67e22;
+}
+
+.container {
+	max-width: 1000px;
+}
+
+input[type="text"] {
+	width: 80px;
+}
+
+input[type="submit"] {
+	background-color: #e67e22;
+}
+
+input[type="submit"]:hover {
+	background-color: #d35400;
+}
+
+table.matrix-table {
+	border-collapse: collapse;
+	margin: 10px 0;
+}
+
+table.matrix-table th,
+table.matrix-table td {
+	border: 1px solid #ccc;
+	padding: 6px 10px;
+	text-align: center;
+	font-size: 14px;
+	min-width: 40px;
+}
+
+table.matrix-table th {
+	background-color: #e67e22;
+	color: white;
+	font-size: 12px;
+}

@@ -1,0 +1,25 @@
+/* ============================================
+   Главная страница — main.css
+   Стили для index.php (корень)
+   ============================================ */
+
+h1 {
+	border-bottom: 2px solid #3498db;
+}
+
+.container a {
+	display: inline-block;
+	text-decoration: none;
+	color: #2980b9;
+	font-size: 18px;
+	font-weight: bold;
+	padding: 8px 16px;
+	border: 1px solid #3498db;
+	border-radius: 4px;
+	transition: all 0.2s ease-in-out;
+}
+
+.container a:hover {
+	background-color: #3498db;
+	color: #fff;
+}

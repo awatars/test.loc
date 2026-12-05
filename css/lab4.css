@@ -1,0 +1,175 @@
+h1 {
+	border-bottom: 2px solid #16a085;
+}
+
+a.task-link {
+	color: #16a085;
+	border-color: #16a085;
+}
+
+a.task-link:hover {
+	background-color: #16a085;
+	color: #fff;
+}
+
+.variant-info {
+	font-size: 14px;
+	color: #7f8c8d;
+	font-style: italic;
+	margin-top: -10px;
+	margin-bottom: 20px;
+}
+
+.task-desc {
+	font-size: 14px;
+	color: #555;
+	background-color: #f9f9f9;
+	padding: 10px 14px;
+	border-left: 3px solid #16a085;
+	margin-bottom: 15px;
+}
+
+form {
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: auto;
+	margin-bottom: 6px;
+}
+
+.form-group label {
+	font-size: 13px;
+	color: #555;
+}
+
+input[type="file"] {
+	padding: 6px;
+	font-size: 14px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	background-color: #fafafa;
+}
+
+input[type="text"] {
+	min-width: 350px;
+}
+
+input[type="submit"] {
+	background-color: #16a085;
+	margin-top: 5px;
+}
+
+input[type="submit"]:hover {
+	background-color: #138d75;
+}
+
+.file-comparison {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 15px;
+	margin: 15px 0;
+}
+
+.file-block {
+	background-color: #f8f9fa;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+.file-block h3 {
+	margin: 0;
+	padding: 8px 12px;
+	background-color: #ecf0f1;
+	font-size: 14px;
+	color: #2c3e50;
+	border-bottom: 1px solid #ddd;
+}
+
+.file-block pre {
+	margin: 0;
+	padding: 12px;
+	font-family: 'Courier New', monospace;
+	font-size: 13px;
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 400px;
+	overflow-y: auto;
+	line-height: 1.5;
+}
+
+.report-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 15px 0;
+	font-size: 14px;
+}
+
+.report-table th,
+.report-table td {
+	padding: 10px 14px;
+	text-align: left;
+	border: 1px solid #ddd;
+}
+
+.report-table th {
+	background-color: #16a085;
+	color: white;
+	font-weight: bold;
+}
+
+.report-table tbody tr:nth-child(even) {
+	background-color: #f2f2f2;
+}
+
+.report-table tbody tr:hover {
+	background-color: #e8f8f5;
+}
+
+.report-table tfoot td {
+	background-color: #ecf0f1;
+	font-weight: bold;
+}
+
+.tree-box {
+	background-color: #2c3e50;
+	color: #ecf0f1;
+	border-radius: 6px;
+	padding: 15px;
+	margin: 15px 0;
+}
+
+.tree-box h3 {
+	margin: 0 0 10px 0;
+	color: #1abc9c;
+	font-size: 14px;
+	border: none;
+}
+
+.tree-box pre {
+	margin: 0;
+	font-family: 'Courier New', monospace;
+	font-size: 13px;
+	line-height: 1.6;
+	white-space: pre-wrap;
+}
+
+h3 {
+	color: #2c3e50;
+	font-size: 16px;
+	margin-top: 25px;
+	margin-bottom: 10px;
+}
+
+code {
+	background-color: #eaf2f8;
+	padding: 2px 6px;
+	border-radius: 3px;
+	font-family: 'Courier New', monospace;
+	font-size: 13px;
+}

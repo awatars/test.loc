@@ -1,0 +1,269 @@
+h1 {
+	border-bottom: 2px solid #e67e22;
+}
+
+code {
+	background-color: #eaf2f8;
+	padding: 2px 6px;
+	border-radius: 3px;
+	font-family: 'Courier New', monospace;
+	font-size: 13px;
+}
+
+.task-desc {
+	font-size: 14px;
+	color: #555;
+	background-color: #f9f9f9;
+	padding: 10px 14px;
+	border-left: 3px solid #e67e22;
+	margin-bottom: 15px;
+}
+
+.toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 15px;
+}
+
+.toolbar a {
+	color: #ca6516;
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: bold;
+	padding: 6px 14px;
+	border: 1px solid #e67e22;
+	border-radius: 4px;
+	transition: all 0.2s ease-in-out;
+}
+
+.toolbar a:hover {
+	background-color: #e67e22;
+	color: #fff;
+}
+
+.back-link {
+	display: inline-block;
+	margin-top: 15px;
+	color: #7f8c8d;
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.back-link:hover {
+	color: #e67e22;
+	text-decoration: underline;
+}
+
+form {
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-bottom: 6px;
+}
+
+.form-group label {
+	font-size: 13px;
+	color: #555;
+}
+
+input[type="file"] {
+	padding: 6px;
+	font-size: 14px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	background-color: #fafafa;
+}
+
+input[type="submit"] {
+	background-color: #e67e22;
+	margin-top: 5px;
+}
+
+input[type="submit"]:hover {
+	background-color: #ca6516;
+}
+
+.problem-list {
+	margin-top: 8px;
+}
+
+.problem-list li {
+	margin: 3px 0;
+	font-size: 14px;
+	font-weight: normal;
+}
+
+.problem-list li::before {
+	content: "— ";
+}
+
+.banner-box {
+	text-align: center;
+	padding: 20px;
+	background-color: #fff8f1;
+	border: 1px dashed #e67e22;
+	border-radius: 8px;
+}
+
+.banner-box img {
+	display: block;
+	margin: 0 auto 10px;
+	border: 1px solid #ddd;
+	background-color: #fff;
+}
+
+.banner-caption {
+	margin: 0;
+	font-size: 14px;
+	color: #555;
+}
+
+.tag-cloud {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	padding: 15px 18px;
+	background-color: #f9f9f9;
+	border-radius: 6px;
+	line-height: 1.6;
+}
+
+.tag-cloud a {
+	color: #ca6516;
+	text-decoration: none;
+	transition: color 0.2s;
+}
+
+.tag-cloud a:hover {
+	color: #e67e22;
+	text-decoration: underline;
+}
+
+.visit-source {
+	font-size: 13px;
+	color: #7f8c8d;
+	font-style: italic;
+	margin-top: -10px;
+}
+
+.page-text {
+	font-size: 15px;
+	line-height: 1.7;
+}
+
+.page-text p {
+	margin: 0 0 12px;
+}
+
+.action-box {
+	background-color: #fff8f1;
+	border: 1px solid #f0d9c0;
+	border-radius: 6px;
+	padding: 15px 18px;
+	margin: 20px 0;
+}
+
+.action-form {
+	margin: 0;
+	flex-direction: row;
+}
+
+.action-box .result-box {
+	margin-bottom: 0;
+}
+
+.page-list li {
+	padding: 8px 0;
+	border-bottom: 1px dotted #ddd;
+}
+
+.page-list a {
+	color: #ca6516;
+	text-decoration: none;
+	font-size: 16px;
+	font-weight: bold;
+}
+
+.page-list a:hover {
+	color: #e67e22;
+	text-decoration: underline;
+}
+
+.stats-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 15px 0;
+	font-size: 13px;
+}
+
+.stats-table th,
+.stats-table td {
+	padding: 7px 8px;
+	text-align: center;
+	border: 1px solid #ddd;
+	vertical-align: middle;
+}
+
+.stats-table th {
+	background-color: #e67e22;
+	color: #fff;
+	font-weight: bold;
+}
+
+.stats-table tbody tr:nth-child(even) {
+	background-color: #f9f9f9;
+}
+
+.stats-table tbody tr:hover {
+	background-color: #fff8f1;
+}
+
+.stats-table tfoot td {
+	background-color: #fdf2e9;
+	font-weight: bold;
+}
+
+.stats-table tfoot td:first-child {
+	text-align: left;
+}
+
+.stats-table td.cell-page {
+	text-align: left;
+}
+
+.stats-table td.cell-tag {
+	text-align: left;
+}
+
+.stats-table td.cell-page img {
+	vertical-align: middle;
+	margin-right: 8px;
+	border: 1px solid #ddd;
+}
+
+.stats-table td.cell-page a {
+	color: #2c3e50;
+	text-decoration: none;
+}
+
+.stats-table td.cell-page a:hover,
+.stats-table td.cell-tag a:hover {
+	color: #e67e22;
+	text-decoration: underline;
+}
+
+.stats-table td.cell-tag a {
+	color: #ca6516;
+	text-decoration: none;
+}
+
+.formulas {
+	line-height: 1.8;
+}

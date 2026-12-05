@@ -1,0 +1,69 @@
+/* ============================================
+   Задание 3 — Проверка СНИЛС — task3.css
+   ============================================ */
+
+h1 {
+	border-bottom: 2px solid #8e44ad;
+}
+
+label {
+	display: block;
+	margin-bottom: 8px;
+}
+
+input[type="text"] {
+	width: 300px;
+}
+
+input[type="submit"] {
+	background-color: #8e44ad;
+	margin-left: 10px;
+}
+
+input[type="submit"]:hover {
+	background-color: #7d3c98;
+}
+
+.status-box {
+	padding: 15px;
+	border-radius: 6px;
+	margin: 20px 0;
+	font-size: 16px;
+	font-weight: bold;
+}
+
+.status-success {
+	background-color: #d4efdf;
+	color: #196f3d;
+	border: 1px solid #a9dfbf;
+}
+
+.status-fail {
+	background-color: #fadbd8;
+	color: #943126;
+	border: 1px solid #f5b7b1;
+}
+
+.status-info {
+	background-color: #d6eaf8;
+	color: #2471a3;
+	border: 1px solid #aeb6e8;
+}
+
+table.calc-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 15px 0;
+}
+
+table.calc-table th,
+table.calc-table td {
+	border: 1px solid #ddd;
+	padding: 8px 12px;
+	text-align: center;
+}
+
+table.calc-table th {
+	background-color: #8e44ad;
+	color: white;
+}

@@ -1,0 +1,60 @@
+h1 {
+  border-bottom: 2px solid #8e44ad;
+}
+
+a.task-link {
+  color: #8e44ad;
+  border-color: #8e44ad;
+}
+
+a.task-link:hover {
+  background-color: #8e44ad;
+  color: #fff;
+}
+
+form {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: auto;
+}
+
+.form-group.full-width {
+  width: 100%;
+}
+
+.input-wide {
+  width: 100% !important;
+  min-width: 400px;
+  box-sizing: border-box;
+}
+
+input[type="submit"] {
+  background-color: #8e44ad;
+  margin-top: 5px;
+}
+
+input[type="submit"]:hover {
+  background-color: #7d3c98;
+}
+
+.string-display {
+  background-color: #eaf2f8;
+  padding: 12px 16px;
+  border-left: 4px solid #2980b9;
+  margin: 10px 0;
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  word-break: break-all;
+  text-align: left;
+}
+
+.string-display.corrected {
+  background-color: #e8f8f5;
+  border-left-color: #27ae60;
+}

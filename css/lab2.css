@@ -1,0 +1,17 @@
+/* ============================================
+   Лаб. 2 — Обзор (lab2/index.php) — lab2.css
+   ============================================ */
+
+h1 {
+	border-bottom: 2px solid #e67e22;
+}
+
+a.task-link {
+	color: #e67e22;
+	border-color: #e67e22;
+}
+
+a.task-link:hover {
+	background-color: #e67e22;
+	color: #fff;
+}

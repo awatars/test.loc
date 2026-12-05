@@ -1,0 +1,161 @@
+/* ============================================
+   Общие стили проекта — style.css
+   Используется на всех страницах
+   ============================================ */
+
+body {
+	font-family: Arial, sans-serif;
+	margin: 20px;
+	background-color: #f4f6f9;
+	color: #333;
+}
+
+.container {
+	max-width: 900px;
+	margin: 0 auto;
+	background: #fff;
+	padding: 25px;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Заголовки */
+h1 {
+	color: #2c3e50;
+	font-size: 22px;
+	padding-bottom: 10px;
+}
+
+h2 {
+	color: #2c3e50;
+	font-size: 18px;
+	margin-top: 30px;
+	border-bottom: 1px solid #ddd;
+	padding-bottom: 6px;
+}
+
+/* Навигация внутри страниц */
+.nav-links {
+	margin-bottom: 20px;
+}
+
+.nav-links a {
+	color: #2980b9;
+	text-decoration: none;
+	margin-right: 15px;
+	font-size: 14px;
+}
+
+.nav-links a:hover {
+	text-decoration: underline;
+}
+
+.nav-links a.back {
+	color: #7f8c8d;
+}
+
+/* Формы */
+form {
+	margin: 20px 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+label {
+	font-weight: bold;
+	font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"] {
+	padding: 6px 10px;
+	font-size: 15px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+
+input[type="submit"] {
+	padding: 7px 18px;
+	font-size: 15px;
+	background-color: #3498db;
+	color: white;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+input[type="submit"]:hover {
+	background-color: #2980b9;
+}
+
+/* Списки заданий */
+ul {
+	list-style-type: none;
+	padding: 0;
+}
+
+li {
+	margin: 12px 0;
+}
+
+a.task-link {
+	display: block;
+	text-decoration: none;
+	font-size: 18px;
+	font-weight: bold;
+	padding: 12px 18px;
+	border: 1px solid;
+	border-radius: 6px;
+	transition: all 0.2s ease-in-out;
+}
+
+.desc {
+	font-size: 14px;
+	color: #666;
+	margin-top: 5px;
+	margin-left: 5px;
+}
+
+/* Блоки сообщений */
+.error-message {
+	color: #c0392b;
+	font-weight: bold;
+	margin: 10px 0;
+	background-color: #fadbd8;
+	padding: 10px;
+	border-radius: 4px;
+}
+
+.result-box {
+	background-color: #e8f8f5;
+	padding: 12px 16px;
+	border-left: 4px solid #27ae60;
+	margin: 10px 0;
+	font-size: 15px;
+}
+
+.info-box {
+	background-color: #fef9e7;
+	padding: 12px 16px;
+	border-left: 4px solid #f39c12;
+	margin: 10px 0;
+	font-size: 15px;
+}
+
+.warning-box {
+	background-color: #fadbd8;
+	padding: 12px 16px;
+	border-left: 4px solid #e74c3c;
+	margin: 10px 0;
+	font-size: 15px;
+}
+
+.summary {
+	background-color: #e8f4f8;
+	padding: 12px 18px;
+	border-left: 4px solid #3498db;
+	margin: 20px 0;
+	font-size: 16px;
+}
