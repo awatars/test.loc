@@ -157,4 +157,4 @@ require __DIR__ . '/includes/top.php';
 
 				<p><a class="back-link" href="index.php">← Вернуться на главную страницу</a></p>
 			<?php endif; ?>
-<?php require __DIR__ . '/includes/bottom.php';
+<?php require __DIR__ . '/includes/bottom.php'; ?>

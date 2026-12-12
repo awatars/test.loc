@@ -276,3 +276,4 @@ function task3_findPalindromes(string $text): array
 		'message'     => '',
 	];
 }
+?>

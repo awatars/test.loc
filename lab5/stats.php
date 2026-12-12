@@ -128,4 +128,4 @@ require __DIR__ . '/includes/top.php';
 					Если знаменатель равен нулю, метрика считается равной 0%.
 				</div>
 			<?php endif; ?>
-<?php require __DIR__ . '/includes/bottom.php';
+<?php require __DIR__ . '/includes/bottom.php'; ?>

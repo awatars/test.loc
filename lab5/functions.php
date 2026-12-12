@@ -41,6 +41,38 @@ function writeJsonFile(string $filePath, array $data): bool
 	return file_put_contents($filePath, $jsonText . "\n", LOCK_EX) !== false;
 }
 
+//Проверка, что массив — это список: в JSON он записан в [ ] и ключи у него 0, 1, 2..., а не объект в { } с именами
+function isListArray(array $items): bool
+{
+	$expectedIndex = 0;
+	foreach ($items as $itemIndex => $item) {
+		if ($itemIndex !== $expectedIndex) {
+			return false;
+		}
+		$expectedIndex++;
+	}
+
+	return true;
+}
+
+//Русское название типа значения из JSON. Нужно только для понятного текста ошибок
+function describeJsonValue(mixed $value): string
+{
+	if (is_array($value)) {
+		return isListArray($value) ? 'список [ ]' : 'объект { }';
+	}
+
+	$typeNames = [
+		'string'  => 'строка',
+		'integer' => 'число',
+		'double'  => 'число',
+		'boolean' => 'true или false',
+		'NULL'    => 'null',
+	];
+
+	return $typeNames[gettype($value)] ?? gettype($value);
+}
+
 //Безопасность: проверка пути (не абсолютный, без "..", внутри каталога site)
 function isSafeRelativePath(string $relativePath): bool
 {
@@ -159,6 +191,10 @@ function loadPages(string $sitePath): array
 	if (!isset($pagesData['pages']) || !is_array($pagesData['pages'])) {
 		return ['success' => false, 'error' => 'В файле pages.json нет массива pages — описания страниц.', 'pages' => []];
 	}
+	// pages должен быть списком записей: [ {...}, {...} ]. Номер записи берётся из её ключа, поэтому объект с именованными записями не подходит
+	if (!isListArray($pagesData['pages'])) {
+		return ['success' => false, 'error' => 'Массив pages в файле pages.json должен быть списком страниц: [ {...}, {...} ], а не объектом с именованными записями.', 'pages' => []];
+	}
 
 	$pages = [];
 	foreach ($pagesData['pages'] as $pageIndex => $pageData) {
@@ -234,6 +270,10 @@ function loadTags(string $sitePath, array $pages): array
 	if ($tagsData === null) {
 		return ['success' => false, 'error' => 'Файл tags.json пуст или содержит ошибки JSON.', 'tagMap' => []];
 	}
+	// файл должен быть объектом {"имя файла": ["тег1", "тег2"]}, а не списком. Пустой массив — это пустой объект {}, в нём просто нет тегов
+	if ($tagsData !== [] && isListArray($tagsData)) {
+		return ['success' => false, 'error' => 'Файл tags.json должен быть объектом вида {"имя текстового файла": ["тег1", "тег2"]}, а не списком.', 'tagMap' => []];
+	}
 
 	// шаг 1. "имя текстового файла" => id страницы
 	$pageIdsByFileName = [];
@@ -245,16 +285,27 @@ function loadTags(string $sitePath, array $pages): array
 	$tagMap = [];
 	foreach ($tagsData as $textFileName => $tagNames) {
 		$linkedPageId = $pageIdsByFileName[basename((string) $textFileName)] ?? null;
-		if ($linkedPageId === null || !is_array($tagNames)) {
+		// файла нет среди страниц pages.json — его теги показывать не на чем
+		if ($linkedPageId === null) {
 			continue;
 		}
 
-		foreach ($tagNames as $tagName) {
-			if (!is_string($tagName) || trim($tagName) === '') {
+		// теги страницы должны быть списком ["тег1", "тег2"]. Строка, число или объект вместо списка — ошибка, такой архив не принимаем
+		if (!is_array($tagNames) || !isListArray($tagNames)) {
+			return ['success' => false, 'error' => "В файле tags.json у файла «{$textFileName}» вместо списка тегов стоит " . describeJsonValue($tagNames) . ". Правильно так: \"{$textFileName}\": [\"тег1\", \"тег2\"].", 'tagMap' => []];
+		}
+
+		foreach ($tagNames as $tagIndex => $tagName) {
+			// тег — это строка. Число без кавычек (2026) тоже годится: ниже оно превращается в строку
+			if (!is_string($tagName) && !is_int($tagName) && !is_float($tagName)) {
+				return ['success' => false, 'error' => "В файле tags.json у файла «{$textFileName}» тег №" . ($tagIndex + 1) . " должен быть строкой в кавычках, а там стоит " . describeJsonValue($tagName) . '.', 'tagMap' => []];
+			}
+
+			$tagName = trim((string) $tagName);
+			if ($tagName === '') {
 				continue;
 			}
 
-			$tagName = trim($tagName);
 			if (!in_array($linkedPageId, $tagMap[$tagName] ?? [], true)) {
 				$tagMap[$tagName][] = $linkedPageId;
 			}
@@ -533,7 +584,8 @@ function createStatisticsFiles(array $pages, array $tagMap): array
 	// счётчики тега: clicks — клики по тегу, pageTransitions — переходы к страницам из списка
 	$tagStats = [];
 	foreach (array_keys($tagMap) as $tagName) {
-		$tagStats[$tagName] = [
+		// тег из одних цифр («2026») PHP превращает в ключ-число, поэтому название тега всегда приводим к строке
+		$tagStats[(string) $tagName] = [
 			'clicks' => 0,
 			'pageTransitions' => 0,
 		];
@@ -628,12 +680,14 @@ function buildBannerReport(array $pages, array|null $bannerStats): array
 //Построение таблицы по облаку тегов: тег, его страницы и счётчики из tag_stats.json
 function buildTagReport(array $tagMap, array $pages, array|null $tagStats): array
 {
-	uksort($tagMap, 'compareTagNames');
+	// названия тегов приводим к строкам (тег «2026» PHP превращает в ключ-число) и сортируем по алфавиту
+	$tagNames = array_map('strval', array_keys($tagMap));
+	usort($tagNames, 'compareTagNames');
 
 	$rows = [];
-	foreach ($tagMap as $tagName => $pageIds) {
+	foreach ($tagNames as $tagName) {
 		$pageTitles = [];
-		foreach ($pageIds as $pageId) {
+		foreach ($tagMap[$tagName] as $pageId) {
 			$pageTitles[] = $pages[$pageId]['title'];
 		}
 
@@ -650,7 +704,7 @@ function buildTagReport(array $tagMap, array $pages, array|null $tagStats): arra
 }
 
 //Облако тегов
-//Сравнивает два тега по алфавиту без учёта регистра. Используется как правило сортировки в usort() и uksort()
+//Сравнивает два тега по алфавиту без учёта регистра. Используется как правило сортировки в usort()
 function compareTagNames(string $firstTag, string $secondTag): int
 {
 	return strcmp(mb_strtolower($firstTag), mb_strtolower($secondTag));
@@ -682,6 +736,8 @@ function buildTagCloud(array $tagMap): array
 
 	$tagCloud = [];
 	foreach ($tagMap as $tagName => $pageIds) {
+		// тег из одних цифр («2026») PHP превращает в ключ-число, поэтому название тега приводим к строке
+		$tagName = (string) $tagName;
 		$weight = count($pageIds);
 		$tagCloud[] = [
 			'name' => $tagName,
@@ -755,3 +811,4 @@ function loadPageText(string $sitePath, array $sitePage): array
 
 	return ['success' => true, 'error' => '', 'paragraphs' => getPageParagraphs($text, $sitePage['title'])];
 }
+?>

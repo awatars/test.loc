@@ -101,4 +101,4 @@ require __DIR__ . '/includes/top.php';
 					</div>
 				<?php endif; ?>
 			<?php endif; ?>
-<?php require __DIR__ . '/includes/bottom.php';
+<?php require __DIR__ . '/includes/bottom.php'; ?>

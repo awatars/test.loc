@@ -86,35 +86,6 @@ if ($isValidInput) {
 	}
 }
 
-//Вспомогательная функция для красивого вывода матрицы
-
-function renderMatrix(array $matrix, string $caption = ''): void
-{
-	if (empty($matrix)) {
-		echo '<div class="warning-box">Матрица пуста.</div>';
-		return;
-	}
-	if ($caption !== '') {
-		echo '<p><strong>' . htmlspecialchars($caption) . '</strong></p>';
-	}
-	$cols = count($matrix[0]);
-	echo '<table class="matrix-table">';
-	echo '<tr><th></th>';
-	for ($j = 1; $j <= $cols; $j++) {
-		echo '<th>Ст.' . $j . '</th>';
-	}
-	echo '</tr>';
-	foreach ($matrix as $i => $row) {
-		echo '<tr>';
-		echo '<th>Стр.' . ($i + 1) . '</th>';
-		foreach ($row as $val) {
-			echo '<td>' . $val . '</td>';
-		}
-		echo '</tr>';
-	}
-	echo '</table>';
-}
-
 //Пункт 1: В каждой строке заменить максимальный по модулю элемент на противоположный по знаку
 function task1_replaceMaxAbsWithOpposite(array $matrix): array
 {
@@ -229,14 +200,18 @@ function task4_swapMiddleColumns(array $matrix, int $m): array
 			<?php if ($isValidInput): ?>
 				<!-- Исходная матрица -->
 				<h2>Исходная матрица (<?= $n ?> × <?= $m ?>)</h2>
-				<?php renderMatrix($originalMatrix); ?>
+				<?php
+				$matrix = $originalMatrix;
+				require __DIR__ . '/includes/matrix-table.php';
+				?>
 
 				<!--Пункт 1-->
 				<h2>Пункт 1. Замена максимального по модулю элемента на противоположный по знаку</h2>
 				<?php
 				$copy1  = $originalMatrix;
 				$result1 = task1_replaceMaxAbsWithOpposite($copy1);
-				renderMatrix($result1);
+				$matrix = $result1;
+				require __DIR__ . '/includes/matrix-table.php';
 				?>
 				<div class="info-box">
 					В каждой строке найден элемент с наибольшим абсолютным значением и заменён на противоположный по знаку.
@@ -247,7 +222,8 @@ function task4_swapMiddleColumns(array $matrix, int $m): array
 				<?php
 				$copy2  = $originalMatrix;
 				$result2 = task2_insertFirstRowAfterEven($copy2);
-				renderMatrix($result2);
+				$matrix = $result2;
+				require __DIR__ . '/includes/matrix-table.php';
 				?>
 				<div class="info-box">
 					После каждой чётной строки (2, 4, 6, ...) вставлена копия первой строки исходной матрицы.
@@ -258,18 +234,20 @@ function task4_swapMiddleColumns(array $matrix, int $m): array
 				<?php
 				$copy3  = $originalMatrix;
 				$result3 = task3_deleteRowsWithZero($copy3);
+				$deletedCount = count($originalMatrix) - count($result3);
 				?>
 				<?php if (empty($result3)): ?>
 					<div class="warning-box">Все строки содержали ноль и были удалены. Матрица пуста.</div>
-				<?php elseif (count($result3) === count($originalMatrix)): ?>
-					<div class="info-box">Ни одна строка не содержит ноль. Матрица не изменена.</div>
-					<?php renderMatrix($result3); ?>
 				<?php else: ?>
+					<?php if ($deletedCount === 0): ?>
+						<div class="info-box">Ни одна строка не содержит ноль. Матрица не изменена.</div>
+					<?php else: ?>
+						<div class="info-box">Удалено строк: <?= $deletedCount ?></div>
+					<?php endif; ?>
 					<?php
-					$deletedCount = count($originalMatrix) - count($result3);
+					$matrix = $result3;
+					require __DIR__ . '/includes/matrix-table.php';
 					?>
-					<div class="info-box">Удалено строк: <?= $deletedCount ?></div>
-					<?php renderMatrix($result3); ?>
 				<?php endif; ?>
 
 				<!--Пункт 4-->
@@ -292,7 +270,10 @@ function task4_swapMiddleColumns(array $matrix, int $m): array
 					<div class="info-box">
 						Столбцы <?= $mid1 ?> и <?= $mid2 ?> (средние) поменяны местами.
 					</div>
-					<?php renderMatrix($result4); ?>
+					<?php
+					$matrix = $result4;
+					require __DIR__ . '/includes/matrix-table.php';
+					?>
 				<?php endif; ?>
 
 			<?php endif; ?>

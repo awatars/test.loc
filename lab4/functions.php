@@ -19,6 +19,14 @@ function validateRelativePath(string $relativePath, string $basePath): string|fa
 		return false;
 	}
 
+	$realBase = realpath($basePath);
+	if ($realBase === false) {
+		return false;
+	}
+
+	//в Windows realpath возвращает путь с обратными слэшами, поэтому все пути приводим к одному виду — с /
+	$realBase = str_replace('\\', '/', $realBase);
+
 	$fullPath = realpath($basePath . '/' . $relativePath);
 
 	if ($fullPath === false) {
@@ -38,13 +46,11 @@ function validateRelativePath(string $relativePath, string $basePath): string|fa
 				$normalized[] = $part;
 			}
 		}
-		$fullPath = $basePath . '/' . implode('/', $normalized);
+		//несуществующий путь строим от настоящего пути базового каталога, чтобы оба пути были записаны одинаково
+		$fullPath = ($normalized === []) ? $realBase : $realBase . '/' . implode('/', $normalized);
 	}
 
-	$realBase = realpath($basePath);
-	if ($realBase === false) {
-		return false;
-	}
+	$fullPath = str_replace('\\', '/', $fullPath);
 
 	if (!str_starts_with($fullPath, $realBase . '/') && $fullPath !== $realBase) {
 		return false;
@@ -186,8 +192,8 @@ function loadDictionary(string $filePath): array
 			continue;
 		}
 
-		// разделение слов пробелами и приведение к маленькому регистру
-		$lineWords = explode(' ', $line);
+		// разделение слов пробелами и табуляцией и приведение к маленькому регистру
+		$lineWords = explode(' ', str_replace("\t", ' ', $line));
 		foreach ($lineWords as $w) {
 			$w = trim($w);
 			if ($w !== '') {
@@ -554,6 +560,11 @@ function createDirectory(string $relativePath): array
 		return ['success' => true, 'message' => 'Каталог уже существует: ' . $relativePath];
 	}
 
+	//по этому пути уже лежит файл — создать каталог с таким именем нельзя
+	if (file_exists($fullPath)) {
+		return ['success' => false, 'error' => 'По этому пути уже находится файл: ' . $relativePath];
+	}
+
 	if (mkdir($fullPath, 0777, true)) {
 		chmod($fullPath, 0777);
 		return ['success' => true, 'message' => 'Каталог создан: ' . $relativePath];
@@ -589,6 +600,11 @@ function moveItem(string $sourceRelPath, string $destRelPath): array
 			$destFull = $destFull . '/' . basename($sourceFull);
 		}
 
+		//файл уже лежит в этом каталоге — копировать файл самого на себя нельзя
+		if ($destFull === $sourceFull) {
+			return ['success' => true, 'message' => 'Файл уже находится в этом каталоге: ' . $sourceRelPath];
+		}
+
 		if (copy($sourceFull, $destFull)) {
 			unlink($sourceFull);
 			return ['success' => true, 'message' => 'Файл перенесён: ' . $sourceRelPath . ' → ' . $destRelPath];
@@ -597,6 +613,21 @@ function moveItem(string $sourceRelPath, string $destRelPath): array
 	}
 
 	if (is_dir($sourceFull)) {
+		//корень articles переносить нельзя: после копирования он удалится вместе со всеми статьями
+		if (realpath($sourceFull) === realpath(ARTICLES_PATH)) {
+			return ['success' => false, 'error' => 'Нельзя перенести корневой каталог articles.'];
+		}
+
+		//каталог нельзя переносить в самого себя или в свой вложенный каталог — иначе после копирования он удалит сам себя вместе с копией
+		if ($destFull === $sourceFull || str_starts_with($destFull, $sourceFull . '/')) {
+			return ['success' => false, 'error' => 'Нельзя перенести каталог в самого себя или в его вложенный каталог.'];
+		}
+
+		//по целевому пути лежит файл — объединить с ним каталог нельзя
+		if (file_exists($destFull) && !is_dir($destFull)) {
+			return ['success' => false, 'error' => 'По целевому пути находится файл: ' . $destRelPath];
+		}
+
 		if (!is_dir($destFull)) {
 			mkdir($destFull, 0755, true);
 		}
@@ -743,3 +774,13 @@ function getDirectoryTree(string $dir, string $prefix = '', int $maxDepth = 5, i
 
 	return $result;
 }
+
+//Работа с полями формы
+//Возвращает значение текстового поля без пробелов по краям (нужно, чтобы после отправки формы в поле остался введённый путь). Поле, пришедшее массивом, считает пустым
+function getFormField(array $formData, string $fieldName): string
+{
+	$fieldValue = $formData[$fieldName] ?? '';
+
+	return is_string($fieldValue) ? trim($fieldValue) : '';
+}
+?>

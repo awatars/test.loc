@@ -24,7 +24,7 @@ $fileResult = null;
 $fileErrors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'process_file') {
-	$outputName = trim($_POST['output_name'] ?? '');
+	$outputName = getFormField($_POST, 'output_name');
 
 	$validOut = validateOutputFileName($outputName);
 	if (!$validOut['valid']) {
@@ -65,9 +65,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 $reportResult = null;
 $reportErrors = [];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'build_report') {
-	$articlesRelPath = trim($_POST['articles_path'] ?? '');
-	$reportFileName  = trim($_POST['report_name'] ?? '');
+//Отчёт и работа с каталогами отправляются методом GET: по регламенту POST разрешён только форме с загрузкой файлов
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['action']) && $_GET['action'] === 'build_report') {
+	$articlesRelPath = getFormField($_GET, 'articles_path');
+	$reportFileName  = getFormField($_GET, 'report_name');
 
 	$validReport = validateOutputFileName($reportFileName);
 	if (!$validReport['valid']) {
@@ -110,11 +111,11 @@ $dirResult  = null;
 $dirErrors  = [];
 $dirAction  = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
-	$dirAction = $_POST['action'];
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['action'])) {
+	$dirAction = $_GET['action'];
 
 	if ($dirAction === 'create_dir') {
-		$newDirPath = trim($_POST['new_dir_path'] ?? '');
+		$newDirPath = getFormField($_GET, 'new_dir_path');
 		if ($newDirPath === '') {
 			$dirErrors[] = 'Путь к каталогу не указан.';
 		} else {
@@ -126,8 +127,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 	}
 
 	if ($dirAction === 'move_item') {
-		$srcPath  = trim($_POST['move_src'] ?? '');
-		$destPath = trim($_POST['move_dest'] ?? '');
+		$srcPath  = getFormField($_GET, 'move_src');
+		$destPath = getFormField($_GET, 'move_dest');
 		if ($srcPath === '' || $destPath === '') {
 			$dirErrors[] = 'Укажите исходный и целевой путь.';
 		} else {
@@ -139,7 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 	}
 
 	if ($dirAction === 'delete_dir') {
-		$delPath = trim($_POST['del_dir_path'] ?? '');
+		$delPath = getFormField($_GET, 'del_dir_path');
 		if ($delPath === '') {
 			$dirErrors[] = 'Путь к каталогу не указан.';
 		} else {
@@ -152,6 +153,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 }
 
 $directoryTree = getDirectoryTree(ARTICLES_PATH);
+
+//Что показать в двух полях с именами файлов: введённое значение, а пока форму не отправляли — имя по умолчанию
+$outputNameValue = isset($_POST['output_name']) ? getFormField($_POST, 'output_name') : 'result.txt';
+$reportNameValue = isset($_GET['report_name']) ? getFormField($_GET, 'report_name') : 'report.txt';
 
 ?>
 <!DOCTYPE html>
@@ -192,7 +197,7 @@ $directoryTree = getDirectoryTree(ARTICLES_PATH);
 
 				<div class="form-group">
 					<label for="output_name">Имя выходного файла:</label>
-					<input type="text" id="output_name" name="output_name" value="<?= htmlspecialchars($_POST['output_name'] ?? 'result.txt') ?>"
+					<input type="text" id="output_name" name="output_name" value="<?= htmlspecialchars($outputNameValue) ?>"
 						   placeholder="result.txt">
 				</div>
 
@@ -238,19 +243,19 @@ $directoryTree = getDirectoryTree(ARTICLES_PATH);
 			</p>
 
 			<!--Форма ввода-->
-			<form method="POST">
+			<form method="GET">
 				<input type="hidden" name="action" value="build_report">
 
 				<div class="form-group">
 					<label for="articles_path">Путь к каталогу статей (относительный, пустой = корень):</label>
 					<input type="text" id="articles_path" name="articles_path"
 						   placeholder="Пустое поле = весь каталог articles"
-						   value="<?= htmlspecialchars($_POST['articles_path'] ?? '') ?>">
+						   value="<?= htmlspecialchars(getFormField($_GET, 'articles_path')) ?>">
 				</div>
 
 				<div class="form-group">
 					<label for="report_name">Имя файла отчёта:</label>
-					<input type="text" id="report_name" name="report_name" value="<?= htmlspecialchars($_POST['report_name'] ?? 'report.txt') ?>"
+					<input type="text" id="report_name" name="report_name" value="<?= htmlspecialchars($reportNameValue) ?>"
 						   placeholder="report.txt">
 				</div>
 
@@ -321,12 +326,13 @@ $directoryTree = getDirectoryTree(ARTICLES_PATH);
 			</div>
 
 			<h3>Создать каталог</h3>
-			<form method="POST">
+			<form method="GET">
 				<input type="hidden" name="action" value="create_dir">
 				<div class="form-group">
 					<label for="new_dir_path">Относительный путь нового каталога:</label>
 					<input type="text" id="new_dir_path" name="new_dir_path"
-						   placeholder="например: 18_04_2019">
+						   placeholder="например: 18_04_2019"
+						   value="<?= htmlspecialchars(getFormField($_GET, 'new_dir_path')) ?>">
 				</div>
 				<div class="form-group">
 					<input type="submit" value="Создать">
@@ -334,17 +340,19 @@ $directoryTree = getDirectoryTree(ARTICLES_PATH);
 			</form>
 
 			<h3>Перенести файл или каталог</h3>
-			<form method="POST">
+			<form method="GET">
 				<input type="hidden" name="action" value="move_item">
 				<div class="form-group">
 					<label for="move_src">Исходный путь (относительный):</label>
 					<input type="text" id="move_src" name="move_src"
-						   placeholder="например: 15_04_2019/sport19.txt">
+						   placeholder="например: 15_04_2019/sport19.txt"
+						   value="<?= htmlspecialchars(getFormField($_GET, 'move_src')) ?>">
 				</div>
 				<div class="form-group">
 					<label for="move_dest">Целевой путь (относительный):</label>
 					<input type="text" id="move_dest" name="move_dest"
-						   placeholder="например: 17_04_2019/sport19.txt">
+						   placeholder="например: 17_04_2019/sport19.txt"
+						   value="<?= htmlspecialchars(getFormField($_GET, 'move_dest')) ?>">
 				</div>
 				<div class="form-group">
 					<input type="submit" value="Перенести">
@@ -352,12 +360,13 @@ $directoryTree = getDirectoryTree(ARTICLES_PATH);
 			</form>
 
 			<h3>Удалить каталог</h3>
-			<form method="POST">
+			<form method="GET">
 				<input type="hidden" name="action" value="delete_dir">
 				<div class="form-group">
 					<label for="del_dir_path">Путь к каталогу для удаления:</label>
 					<input type="text" id="del_dir_path" name="del_dir_path"
-						   placeholder="например: 18_04_2019">
+						   placeholder="например: 18_04_2019"
+						   value="<?= htmlspecialchars(getFormField($_GET, 'del_dir_path')) ?>">
 				</div>
 				<div class="form-group">
 					<input type="submit" value="Удалить">
