@@ -131,6 +131,11 @@ function validateOutputFileName(string $filename): array
 //Функция загрузки файла
 function uploadFile(array $fileData, string $prefix = ''): array
 {
+	//поле пришло массивом (так бывает, если в форме поле названо main_file[]) — это не описание одного файла, такого файла нет
+	if (!is_int($fileData['error'] ?? null) || !is_string($fileData['name'] ?? null) || !is_string($fileData['tmp_name'] ?? null)) {
+		return ['success' => false, 'error' => 'Файл не был загружен.'];
+	}
+
 	if ($fileData['error'] !== UPLOAD_ERR_OK) {
 		$messages = [
 			UPLOAD_ERR_INI_SIZE   => 'Файл превышает допустимый размер (php.ini).',
@@ -628,12 +633,20 @@ function moveItem(string $sourceRelPath, string $destRelPath): array
 			return ['success' => false, 'error' => 'По целевому пути находится файл: ' . $destRelPath];
 		}
 
+		//до объединения проверяем имена: если файл из каталога совпадает по имени с каталогом в целевом пути (или наоборот), после копирования он потеряется
+		$conflict = findMoveConflict($sourceFull, $destFull);
+		if ($conflict !== false) {
+			return ['success' => false, 'error' => 'Нельзя перенести каталог: «' . $conflict . '» не перенести в целевой каталог — там уже есть файл или каталог с таким же именем, но другого типа.'];
+		}
+
 		if (!is_dir($destFull)) {
 			mkdir($destFull, 0755, true);
 		}
 
-		mergeDirectories($sourceFull, $destFull);
-
+		//исходный каталог удаляем только после успешного копирования
+		if (!mergeDirectories($sourceFull, $destFull)) {
+			return ['success' => false, 'error' => 'Не удалось перенести каталог: часть содержимого не скопировалась.'];
+		}
 		removeDirectoryRecursive($sourceFull);
 
 		return ['success' => true, 'message' => 'Каталог перенесён (объединён): ' . $sourceRelPath . ' → ' . $destRelPath];
@@ -642,9 +655,10 @@ function moveItem(string $sourceRelPath, string $destRelPath): array
 	return ['success' => false, 'error' => 'Неизвестный тип объекта.'];
 }
 
-//Объединение каталогов
-function mergeDirectories(string $src, string $dest): void
+//Объединение каталогов. Возвращает true, если всё содержимое скопировалось
+function mergeDirectories(string $src, string $dest): bool
 {
+	$copied = true;
 	$entries = scandir($src);
 	foreach ($entries as $entry) {
 		if ($entry === '.' || $entry === '..') {
@@ -655,14 +669,50 @@ function mergeDirectories(string $src, string $dest): void
 		$destItem = $dest . '/' . $entry;
 
 		if (is_file($srcItem)) {
-			copy($srcItem, $destItem);
+			if (!copy($srcItem, $destItem)) {
+				$copied = false;
+			}
 		} elseif (is_dir($srcItem)) {
 			if (!is_dir($destItem)) {
 				mkdir($destItem, 0755, true);
 			}
-			mergeDirectories($srcItem, $destItem);
+			if (!mergeDirectories($srcItem, $destItem)) {
+				$copied = false;
+			}
 		}
 	}
+
+	return $copied;
+}
+
+//Проверка конфликта имён до переноса содержимого каталога в другой каталог: файл нельзя записать поверх каталога, а каталог — поверх файла
+//Возвращает имя объекта, который не получится перенести, или false, если конфликтов нет
+function findMoveConflict(string $srcDir, string $destDir): string|false
+{
+	$entries = scandir($srcDir);
+	foreach ($entries as $entry) {
+		if ($entry === '' || $entry === '.' || $entry === '..') {
+			continue;
+		}
+
+		$srcItem  = $srcDir . '/' . $entry;
+		$destItem = $destDir . '/' . $entry;
+
+		//рядом уже есть объект с таким именем, но другого типа
+		if (file_exists($destItem) && is_dir($srcItem) !== is_dir($destItem)) {
+			return $entry;
+		}
+
+		//оба объекта — каталоги: то же сравнение нужно для их содержимого
+		if (is_dir($srcItem) && is_dir($destItem)) {
+			$conflict = findMoveConflict($srcItem, $destItem);
+			if ($conflict !== false) {
+				return $conflict;
+			}
+		}
+	}
+
+	return false;
 }
 
 //Удаление каталога
@@ -684,14 +734,25 @@ function deleteDirectory(string $relativePath): array
 	}
 
 	$parentDir = dirname($fullPath);
+
+	//до переноса проверяем имена: если файл из каталога совпадает по имени с каталогом на уровне выше (или каталог — с файлом), после переноса он потеряется
+	$conflict = findMoveConflict($fullPath, $parentDir);
+	if ($conflict !== false) {
+		return ['success' => false, 'error' => 'Каталог не удалён: «' . $conflict . '» не перенести на уровень выше — там уже есть файл или каталог с таким же именем, но другого типа. Ничего не перенесено.'];
+	}
+
 	$entries = scandir($fullPath);
 	$items = array_diff($entries, ['.', '..']);
 
 	if (empty($items)) {
 
-		rmdir($fullPath);
+		if (!rmdir($fullPath)) {
+			return ['success' => false, 'error' => 'Не удалось удалить каталог: ' . $relativePath];
+		}
 		return ['success' => true, 'message' => 'Пустой каталог удалён: ' . $relativePath];
 	}
+
+	$movedAll = true;
 
 	foreach ($items as $item) {
 		$srcItem  = $fullPath . '/' . $item;
@@ -699,21 +760,38 @@ function deleteDirectory(string $relativePath): array
 
 		if (is_file($srcItem)) {
 
-			copy($srcItem, $destItem);
-			unlink($srcItem);
+			//исходный файл удаляем только после успешного копирования, иначе его содержимое потеряется
+			if (copy($srcItem, $destItem)) {
+				unlink($srcItem);
+			} else {
+				$movedAll = false;
+			}
 		} elseif (is_dir($srcItem)) {
 			if (is_dir($destItem)) {
 
-				mergeDirectories($srcItem, $destItem);
-				removeDirectoryRecursive($srcItem);
+				//исходный каталог удаляем только после успешного копирования
+				if (mergeDirectories($srcItem, $destItem)) {
+					removeDirectoryRecursive($srcItem);
+				} else {
+					$movedAll = false;
+				}
 			} else {
 
-				rename($srcItem, $destItem);
+				if (!rename($srcItem, $destItem)) {
+					$movedAll = false;
+				}
 			}
 		}
 	}
 
-	rmdir($fullPath);
+	//в каталоге осталось содержимое — удалять его нельзя
+	if (!$movedAll) {
+		return ['success' => false, 'error' => 'Каталог не удалён: часть содержимого не удалось перенести на уровень выше.'];
+	}
+
+	if (!rmdir($fullPath)) {
+		return ['success' => false, 'error' => 'Содержимое перенесено на уровень выше, но сам каталог удалить не удалось: ' . $relativePath];
+	}
 
 	return ['success' => true, 'message' => 'Каталог удалён, содержимое перенесено на уровень выше: ' . $relativePath];
 }

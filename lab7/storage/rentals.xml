@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rentals>
+  <rental id="1" duration_months="24">
+    <object_type>Квартира</object_type>
+    <object_title>1-комнатная квартира на Ленина, 12</object_title>
+    <monthly_price>25000.00</monthly_price>
+    <tenant_last_name>Козлова</tenant_last_name>
+    <tenant_first_name>Мария</tenant_first_name>
+    <started_at>2021-09-01</started_at>
+  </rental>
+  <rental id="2" duration_months="9">
+    <object_type>Квартира</object_type>
+    <object_title>1-комнатная квартира на Ленина, 12</object_title>
+    <monthly_price>25000.00</monthly_price>
+    <tenant_last_name>Сидоров</tenant_last_name>
+    <tenant_first_name>Олег</tenant_first_name>
+    <started_at>2023-10-01</started_at>
+  </rental>
+  <rental id="3" duration_months="6">
+    <object_type>Квартира</object_type>
+    <object_title>1-комнатная квартира на Ленина, 12</object_title>
+    <monthly_price>25000.00</monthly_price>
+    <tenant_last_name>Петрова</tenant_last_name>
+    <tenant_first_name>Анна</tenant_first_name>
+    <started_at>2024-08-01</started_at>
+  </rental>
+  <rental id="4" duration_months="12">
+    <object_type>Квартира</object_type>
+    <object_title>1-комнатная квартира на Ленина, 12</object_title>
+    <monthly_price>25000.00</monthly_price>
+    <tenant_last_name>Иванов</tenant_last_name>
+    <tenant_first_name>Пётр</tenant_first_name>
+    <started_at>2025-03-01</started_at>
+  </rental>
+  <rental id="5" duration_months="4">
+    <object_type>Квартира</object_type>
+    <object_title>2-комнатная квартира на Пушкина, 5</object_title>
+    <monthly_price>34000.00</monthly_price>
+    <tenant_last_name>Сидоров</tenant_last_name>
+    <tenant_first_name>Олег</tenant_first_name>
+    <started_at>2025-01-15</started_at>
+  </rental>
+  <rental id="6" duration_months="11">
+    <object_type>Квартира</object_type>
+    <object_title>2-комнатная квартира на Пушкина, 5</object_title>
+    <monthly_price>34000.00</monthly_price>
+    <tenant_last_name>Иванов</tenant_last_name>
+    <tenant_first_name>Пётр</tenant_first_name>
+    <started_at>2025-07-01</started_at>
+  </rental>
+  <rental id="7" duration_months="36">
+    <object_type>Дом</object_type>
+    <object_title>Дом на Набережной, 21</object_title>
+    <monthly_price>75000.00</monthly_price>
+    <tenant_last_name>Петрова</tenant_last_name>
+    <tenant_first_name>Анна</tenant_first_name>
+    <started_at>2025-04-01</started_at>
+  </rental>
+  <rental id="8" duration_months="18">
+    <object_type>Офис</object_type>
+    <object_title>Офис в БЦ «Вектор», 3 этаж</object_title>
+    <monthly_price>120000.00</monthly_price>
+    <tenant_last_name>Иванов</tenant_last_name>
+    <tenant_first_name>Пётр</tenant_first_name>
+    <started_at>2024-05-01</started_at>
+  </rental>
+  <rental id="9" duration_months="12">
+    <object_type>Склад</object_type>
+    <object_title>Склад на Заводской, 8</object_title>
+    <monthly_price>90000.00</monthly_price>
+    <tenant_last_name>Козлова</tenant_last_name>
+    <tenant_first_name>Мария</tenant_first_name>
+    <started_at>2024-02-15</started_at>
+  </rental>
+</rentals>

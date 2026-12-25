@@ -56,5 +56,29 @@ if (!isset($menuBasePath)) {
 		<li class="submenu">
 			<a href="<?= $menuBasePath ?>/lab5/stats.php">Статистика</a>
 		</li>
+
+		<li class="menu-section">Лаб. работа №6</li>
+		<li><a href="<?= $menuBasePath ?>/lab6/index.php">База данных «Аренда»</a></li>
+		<li class="submenu">
+			<a href="<?= $menuBasePath ?>/lab6/types.php">Типы объектов</a>
+		</li>
+		<li class="submenu">
+			<a href="<?= $menuBasePath ?>/lab6/properties.php">Объекты аренды</a>
+		</li>
+		<li class="submenu">
+			<a href="<?= $menuBasePath ?>/lab6/tenants.php">Арендаторы</a>
+		</li>
+		<li class="submenu">
+			<a href="<?= $menuBasePath ?>/lab6/rentals.php">Аренда</a>
+		</li>
+		<li class="submenu">
+			<a href="<?= $menuBasePath ?>/lab6/reports.php">Запросы выборки</a>
+		</li>
+
+		<li class="menu-section">Лаб. работа №7</li>
+		<li><a href="<?= $menuBasePath ?>/lab7/import.php">Импорт CSV</a></li>
+		<li class="submenu">
+			<a href="<?= $menuBasePath ?>/lab7/xml.php">XML-выгрузка</a>
+		</li>
 	</ul>
 </nav>

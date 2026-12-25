@@ -1,0 +1,127 @@
+.file-info {
+	font-size: 15px;
+	margin: 10px 0;
+}
+
+.file-info strong {
+	color: #ca6516;
+}
+
+.report-sections {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 10px 0;
+}
+
+.report-sections a {
+	color: #ca6516;
+	text-decoration: none;
+	font-size: 14px;
+	padding: 4px 10px;
+	border: 1px solid #e67e22;
+	border-radius: 4px;
+}
+
+.report-sections a:hover {
+	background-color: #e67e22;
+	color: #fff;
+}
+
+.corrections-list {
+	margin: 0;
+	padding-left: 18px;
+	text-align: left;
+}
+
+.corrections-list li {
+	margin-bottom: 2px;
+}
+
+.data-table td.cell-values {
+	max-width: 420px;
+}
+
+.data-table td.cell-values code {
+	font-size: 12px;
+}
+
+.data-table td.cell-values code,
+.file-info code,
+.note code {
+	white-space: nowrap;
+}
+
+.skipped-table {
+	font-size: 12px;
+}
+
+.skipped-table th:nth-child(-n+2),
+.data-table th.nowrap {
+	white-space: nowrap;
+}
+
+input[type="file"] {
+	font-size: 14px;
+}
+
+.xml-code {
+	background-color: #f4f6f9;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	padding: 10px 12px;
+	margin: 10px 0;
+	font-family: 'Courier New', monospace;
+	font-size: 13px;
+	line-height: 1.5;
+	white-space: pre;
+	overflow-x: auto;
+}
+
+.xml-table {
+	font-size: 12px;
+}
+
+.xml-table th .subtext {
+	color: #ffe9d6;
+	font-size: 11px;
+	font-weight: normal;
+}
+
+.edit-box {
+	background-color: #f4f6f9;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	padding: 15px 18px;
+	margin: 15px 0;
+}
+
+.edit-box h2 {
+	margin-top: 0;
+	border-bottom: none;
+}
+
+.form-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	margin-bottom: 8px;
+}
+
+.form-row label {
+	font-size: 13px;
+	color: #555;
+	min-width: 200px;
+}
+
+.form-row input[type="text"],
+.form-row input[type="number"],
+.form-row input[type="date"] {
+	width: 240px;
+}
+
+.form-row .field-kind {
+	color: #7f8c8d;
+	font-size: 12px;
+}

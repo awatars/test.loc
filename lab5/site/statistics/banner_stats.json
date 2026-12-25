@@ -1,0 +1,39 @@
+{
+    "banners": {
+        "1": {
+            "file": "banners/01.gif",
+            "shows": 0,
+            "clicks": 0,
+            "directVisits": 0,
+            "actions": 0
+        },
+        "2": {
+            "file": "banners/02.gif",
+            "shows": 0,
+            "clicks": 0,
+            "directVisits": 0,
+            "actions": 0
+        },
+        "3": {
+            "file": "banners/03.gif",
+            "shows": 1,
+            "clicks": 0,
+            "directVisits": 0,
+            "actions": 0
+        },
+        "4": {
+            "file": "banners/04.gif",
+            "shows": 0,
+            "clicks": 0,
+            "directVisits": 0,
+            "actions": 0
+        },
+        "5": {
+            "file": "banners/05.gif",
+            "shows": 0,
+            "clicks": 0,
+            "directVisits": 0,
+            "actions": 0
+        }
+    }
+}

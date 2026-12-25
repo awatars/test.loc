@@ -95,7 +95,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['action']) && $_GET['act
 			if ($reportResult['success']) {
 				$savedPath = saveReport($reportResult['data'], $reportFileName);
 				if ($savedPath === false) {
+
+					//файл не записался — результат сбрасываем, иначе страница покажет имя файла, которого нет
 					$reportErrors[] = 'Не удалось сохранить отчёт в файл.';
+					$reportResult = null;
 				} else {
 					$reportResult['savedPath'] = $savedPath;
 					$reportResult['reportName'] = basename($savedPath);
